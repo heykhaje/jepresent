@@ -1,5 +1,8 @@
+import { supabase } from './supabaseClient';
+import { ExcuseEntry } from '../types/excuse';
+
 /**
- * Layanan Database Mahasiswa Terdaftar (Lookup NIM -> Nama & Program Studi).
+ * Layanan Database Mahasiswa Terdaftar (Supabase Online + Fallback Lokal).
  * Berisi 29 mahasiswa yang diizinkan login menggunakan QR Code / NIM.
  */
 
@@ -59,4 +62,79 @@ export const STUDENT_DATABASE: Record<string, StudentRecord> = {
 export function lookupStudentByNim(nim: string): StudentRecord | null {
   const cleanNim = nim.trim();
   return STUDENT_DATABASE[cleanNim] ?? null;
+}
+
+/**
+ * Mencari data mahasiswa secara online dari tabel `students` di Supabase.
+ * Jika offline atau Supabase belum dikonfigurasi, otomatis fallback ke `lookupStudentByNim`.
+ */
+export async function lookupStudentByNimOnline(
+  nim: string
+): Promise<StudentRecord | null> {
+  const cleanNim = nim.trim();
+  if (!supabase) {
+    return lookupStudentByNim(cleanNim);
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from('students')
+      .select('nim, name, program, faculty')
+      .eq('nim', cleanNim)
+      .maybeSingle();
+
+    if (error || !data) {
+      return lookupStudentByNim(cleanNim);
+    }
+
+    return {
+      nim: data.nim,
+      name: data.name,
+      program: data.program ?? DEFAULT_PROGRAM,
+      faculty: data.faculty ?? DEFAULT_FACULTY,
+    };
+  } catch {
+    return lookupStudentByNim(cleanNim);
+  }
+}
+
+/**
+ * Menyimpan catatan keterlambatan baru ke tabel `excuses` di Supabase (best-effort).
+ */
+export async function saveExcuseToSupabase(
+  nim: string,
+  entry: ExcuseEntry
+): Promise<void> {
+  if (!supabase) return;
+  try {
+    await supabase.from('excuses').insert({
+      nim,
+      ticket_code: entry.ticket_code,
+      delay_minutes: entry.delay_minutes,
+      excuse_text: entry.excuse_text,
+      logic_score: entry.logic_score,
+      ai_reasoning: entry.ai_reasoning ?? null,
+    });
+  } catch {
+    // Tetap aman jika offline
+  }
+}
+
+/**
+ * Menghapus catatan keterlambatan dari tabel `excuses` di Supabase (best-effort).
+ */
+export async function deleteExcuseFromSupabase(
+  nim: string,
+  ticketCode: string
+): Promise<void> {
+  if (!supabase) return;
+  try {
+    await supabase
+      .from('excuses')
+      .delete()
+      .eq('nim', nim)
+      .eq('ticket_code', ticketCode);
+  } catch {
+    // Tetap aman jika offline
+  }
 }

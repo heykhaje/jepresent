@@ -21,6 +21,10 @@ import {
 } from '../utils/haptics';
 import { getPlatformGlassCapabilities } from '../utils/platformGlass';
 import { buildSampleExcuses } from '../data/sampleExcuses';
+import {
+  deleteExcuseFromSupabase,
+  saveExcuseToSupabase,
+} from '../services/studentDatabase';
 
 interface AppStateContextValue {
   student: StudentProfile | null;
@@ -119,6 +123,9 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({
       triggerSuccessHaptic();
       setEntries((prev) => [enrichedEntry, ...prev]);
       setFormError(null);
+      if (student?.nim) {
+        void saveExcuseToSupabase(student.nim, enrichedEntry);
+      }
     } catch (error) {
       triggerErrorHaptic();
       setFormError(
@@ -129,6 +136,9 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const deleteEntry = (ticketCode: string) => {
     setEntries((prev) => prev.filter((item) => item.ticket_code !== ticketCode));
+    if (student?.nim) {
+      void deleteExcuseFromSupabase(student.nim, ticketCode);
+    }
   };
 
   const toggleSort = () => {

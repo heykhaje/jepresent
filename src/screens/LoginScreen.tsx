@@ -17,7 +17,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { StudentProfile } from '../types/excuse';
 import { AppThemeTokens, DISPLAY_SERIF_FONT } from '../theme/tokens';
 import { getPlatformGlassCapabilities } from '../utils/platformGlass';
-import { lookupStudentByNim } from '../services/studentDatabase';
+import { lookupStudentByNimOnline } from '../services/studentDatabase';
 import { AdaptiveGlassCard } from '../components/AdaptiveGlassCard';
 import { AdaptiveButton } from '../components/AdaptiveButton';
 
@@ -49,17 +49,16 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   const [permission, requestPermission] = useCameraPermissions();
   const caps = useMemo(() => getPlatformGlassCapabilities(), []);
 
-  const handleNimLogin = () => {
+  const handleNimLogin = async () => {
     try {
       const cleanNim = nim.trim();
-      const cleanName = name.trim();
       const cleanProgram = program.trim() || 'Teknik Informatika';
 
       if (!NIM_REGEX.test(cleanNim)) {
         throw new Error('NIM harus berupa 6–15 digit angka (contoh: 251011400124).');
       }
 
-      const registered = lookupStudentByNim(cleanNim);
+      const registered = await lookupStudentByNimOnline(cleanNim);
       if (!registered) {
         throw new Error(`NIM "${cleanNim}" tidak terdaftar di database mahasiswa.`);
       }
@@ -86,7 +85,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
     });
   };
 
-  const handleBarcodeScanned = ({ data }: { data: string }) => {
+  const handleBarcodeScanned = async ({ data }: { data: string }) => {
     if (!isScanning) return;
     setIsScanning(false);
 
@@ -130,7 +129,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         throw new Error(`Barcode "${trimmed}" tidak mengandung NIM 6–15 digit.`);
       }
 
-      const foundStudent = lookupStudentByNim(digitsOnly);
+      const foundStudent = await lookupStudentByNimOnline(digitsOnly);
       if (!foundStudent) {
         throw new Error(`NIM "${digitsOnly}" pada QR/Barcode tidak terdaftar.`);
       }
