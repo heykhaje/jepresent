@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { ExcuseEntry, RawExcuseInput, StudentProfile } from '../types/excuse';
-import { AppThemeTokens } from '../theme/tokens';
+import { AppThemeTokens, DISPLAY_SERIF_FONT } from '../theme/tokens';
 import { getPlatformGlassCapabilities } from '../utils/platformGlass';
 import { sortExcusesByLogic } from '../utils';
 import { StatsSummaryCard } from '../components/StatsSummaryCard';
@@ -126,7 +126,8 @@ const styles = StyleSheet.create({
     paddingRight: 8,
   },
   greeting: {
-    fontSize: 22,
+    fontFamily: DISPLAY_SERIF_FONT,
+    fontSize: 24,
     fontWeight: '700',
     letterSpacing: -0.4,
   },

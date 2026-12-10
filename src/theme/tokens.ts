@@ -1,9 +1,13 @@
+import { Platform } from 'react-native';
+
 /**
- * Token desain terpusat untuk jePresent v2.0.
- * Mendukung mode Light & Dark yang beradaptasi otomatis dengan fitur OS:
- * - iOS (termasuk iOS 26/27 Liquid Glass): permukaan kaca berlapis, refraksi cahaya, glint putih.
- * - Android: permukaan Material Adaptive yang ringan secara GPU dan kontras tajam.
+ * Hallmark · v2.0.0 — Theme: Studio (1/3, seed student-attendance-excuse-evaluator-fec3·8c11ccf4·2026-12-10·r0)
+ * Cool studio-white proof paper (#F7F8FA), blue-black ink (#0F172A),
+ * editorial serif display heads, tabular mono measurements, and one cadmium-orange signal (#E85D24).
  */
+
+export const DISPLAY_SERIF_FONT = Platform.OS === 'ios' ? 'Georgia' : 'serif';
+export const MONO_FONT = Platform.OS === 'ios' ? 'Menlo' : 'monospace';
 
 export interface AppThemeTokens {
   isDark: boolean;
@@ -56,32 +60,32 @@ export interface AppThemeTokens {
 export const LIGHT_TOKENS: AppThemeTokens = {
   isDark: false,
   color: {
-    paper: '#F7F6F1',
-    paperMint: '#ECF5F0',
-    paperDeep: '#DFECE5',
-    ink: '#13231E',
-    inkSecondary: '#2F433C',
-    muted: '#5D7069',
-    rule: '#D5DFD9',
-    ruleStrong: '#B8C7BF',
-    accent: '#187E57',
-    accentDeep: '#106041',
-    accentSoft: '#D5EFE3',
-    accentInk: '#FCFEFD',
-    errorBg: '#FBF1F1',
-    errorBorder: '#D98E8E',
-    errorInk: '#8C2D2D',
-    neutralTagBg: '#ECEEEB',
-    neutralTagInk: '#4A5752',
-    glassSurface: 'rgba(255, 255, 255, 0.62)',
-    glassMintSurface: 'rgba(222, 242, 232, 0.58)',
-    glassBorder: 'rgba(19, 35, 30, 0.11)',
-    glint: 'rgba(255, 255, 255, 0.92)',
+    paper: '#F7F8FA',
+    paperMint: '#EFF2F7',
+    paperDeep: '#E3E8F0',
+    ink: '#0F172A',
+    inkSecondary: '#334155',
+    muted: '#64748B',
+    rule: '#DCE2EC',
+    ruleStrong: '#BFC9D9',
+    accent: '#E85D24',
+    accentDeep: '#C74714',
+    accentSoft: '#FCECE5',
+    accentInk: '#FFFFFF',
+    errorBg: '#FEF2F2',
+    errorBorder: '#E5989B',
+    errorInk: '#991B1B',
+    neutralTagBg: '#ECEFF4',
+    neutralTagInk: '#475569',
+    glassSurface: 'rgba(255, 255, 255, 0.66)',
+    glassMintSurface: 'rgba(252, 236, 229, 0.56)',
+    glassBorder: 'rgba(15, 23, 42, 0.10)',
+    glint: 'rgba(255, 255, 255, 0.94)',
     androidSurface: '#FFFFFF',
-    androidNavBg: '#FBFBF9',
-    inputBg: '#F9F8F4',
+    androidNavBg: '#FFFFFF',
+    inputBg: '#F9FAFC',
   },
-  radius: { card: 16, input: 12, pill: 999, label: 8 },
+  radius: { card: 16, input: 10, pill: 999, label: 6 },
   space: { xs: 4, sm: 8, md: 12, lg: 16, xl: 22 },
   type: { displayWeight: '700', mediumWeight: '600', bodyWeight: '400' },
 };
@@ -89,32 +93,32 @@ export const LIGHT_TOKENS: AppThemeTokens = {
 export const DARK_TOKENS: AppThemeTokens = {
   isDark: true,
   color: {
-    paper: '#0B1311',
-    paperMint: '#111E1A',
-    paperDeep: '#172923',
-    ink: '#F0F5F2',
-    inkSecondary: '#C9D6D0',
-    muted: '#8DA199',
-    rule: '#24352F',
-    ruleStrong: '#344A42',
-    accent: '#28A674',
-    accentDeep: '#1B7B55',
-    accentSoft: 'rgba(40, 166, 116, 0.20)',
-    accentInk: '#061510',
+    paper: '#0B101B',
+    paperMint: '#111827',
+    paperDeep: '#182235',
+    ink: '#F1F5F9',
+    inkSecondary: '#CBD5E1',
+    muted: '#94A3B8',
+    rule: '#232F46',
+    ruleStrong: '#33425E',
+    accent: '#FF7847',
+    accentDeep: '#E05B2B',
+    accentSoft: 'rgba(255, 120, 71, 0.18)',
+    accentInk: '#0B101B',
     errorBg: 'rgba(220, 38, 38, 0.16)',
     errorBorder: 'rgba(248, 113, 113, 0.45)',
     errorInk: '#FCA5A5',
-    neutralTagBg: '#1C2824',
-    neutralTagInk: '#B5C4BE',
-    glassSurface: 'rgba(22, 34, 30, 0.62)',
-    glassMintSurface: 'rgba(24, 52, 42, 0.58)',
-    glassBorder: 'rgba(255, 255, 255, 0.16)',
-    glint: 'rgba(255, 255, 255, 0.42)',
-    androidSurface: '#131E1B',
-    androidNavBg: '#101A17',
-    inputBg: '#101A17',
+    neutralTagBg: '#1E293B',
+    neutralTagInk: '#CBD5E1',
+    glassSurface: 'rgba(17, 24, 39, 0.66)',
+    glassMintSurface: 'rgba(42, 27, 24, 0.58)',
+    glassBorder: 'rgba(255, 255, 255, 0.14)',
+    glint: 'rgba(255, 255, 255, 0.40)',
+    androidSurface: '#111827',
+    androidNavBg: '#0F1624',
+    inputBg: '#0F1624',
   },
-  radius: { card: 16, input: 12, pill: 999, label: 8 },
+  radius: { card: 16, input: 10, pill: 999, label: 6 },
   space: { xs: 4, sm: 8, md: 12, lg: 16, xl: 22 },
   type: { displayWeight: '700', mediumWeight: '600', bodyWeight: '400' },
 };
@@ -123,5 +127,4 @@ export function getThemeTokens(isDark: boolean): AppThemeTokens {
   return isDark ? DARK_TOKENS : LIGHT_TOKENS;
 }
 
-/** Alias default untuk kompatibilitas modul yang belum menerima prop theme. */
 export const DOSE_TOKENS = LIGHT_TOKENS;

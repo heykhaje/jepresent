@@ -14,7 +14,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { StudentProfile } from '../types/excuse';
-import { AppThemeTokens } from '../theme/tokens';
+import { AppThemeTokens, DISPLAY_SERIF_FONT } from '../theme/tokens';
 import { getPlatformGlassCapabilities } from '../utils/platformGlass';
 import { lookupStudentByNim } from '../services/studentDatabase';
 import { AdaptiveGlassCard } from '../components/AdaptiveGlassCard';
@@ -463,9 +463,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   appTitle: {
-    fontSize: 32,
-    fontWeight: '800',
-    letterSpacing: -0.8,
+    fontFamily: DISPLAY_SERIF_FONT,
+    fontSize: 34,
+    fontWeight: '700',
+    letterSpacing: -0.6,
   },
   appSubtitle: {
     fontSize: 14,

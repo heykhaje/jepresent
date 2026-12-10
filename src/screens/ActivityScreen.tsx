@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 import { Ionicons } from '@expo/vector-icons';
 import { ExcuseEntry, SortOrder } from '../types/excuse';
 import { sortExcusesByLogic } from '../utils';
-import { AppThemeTokens } from '../theme/tokens';
+import { AppThemeTokens, DISPLAY_SERIF_FONT } from '../theme/tokens';
 import { AdaptiveGlassCard } from '../components/AdaptiveGlassCard';
 import { AdaptiveButton } from '../components/AdaptiveButton';
 import { ExcuseListItem } from '../components/ExcuseListItem';
@@ -168,7 +168,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   title: {
-    fontSize: 22,
+    fontFamily: DISPLAY_SERIF_FONT,
+    fontSize: 24,
     fontWeight: '700',
     letterSpacing: -0.4,
   },
