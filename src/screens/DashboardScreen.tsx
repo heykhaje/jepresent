@@ -21,7 +21,7 @@ export interface DashboardScreenProps {
   liquidGlassEnabled: boolean;
 }
 
-const MONO_FONT = Platform.OS === 'ios' ? 'Menlo' : 'monospace';
+const MONO_FONT = Platform.OS === 'ios' ? undefined : 'monospace';
 
 /**
  * Halaman Dashboard utama:

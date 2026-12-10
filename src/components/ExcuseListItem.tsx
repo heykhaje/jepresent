@@ -24,7 +24,7 @@ export interface ExcuseListItemProps {
   disableBlur?: boolean;
 }
 
-const MONO_FONT = Platform.OS === 'ios' ? 'Menlo' : 'monospace';
+const MONO_FONT = Platform.OS === 'ios' ? undefined : 'monospace';
 const SWIPE_THRESHOLD = -72;
 
 /**

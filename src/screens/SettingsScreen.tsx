@@ -17,7 +17,7 @@ export interface SettingsScreenProps {
   theme: AppThemeTokens;
 }
 
-const MONO_FONT = Platform.OS === 'ios' ? 'Menlo' : 'monospace';
+const MONO_FONT = Platform.OS === 'ios' ? undefined : 'monospace';
 
 /**
  * Halaman Pengaturan:

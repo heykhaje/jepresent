@@ -27,7 +27,7 @@ export interface LoginScreenProps {
 }
 
 const NIM_REGEX = /^\d{6,15}$/;
-const MONO_FONT = Platform.OS === 'ios' ? 'Menlo' : 'monospace';
+const MONO_FONT = Platform.OS === 'ios' ? undefined : 'monospace';
 
 /**
  * Layar Login Identitas Mahasiswa:

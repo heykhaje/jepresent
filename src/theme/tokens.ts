@@ -7,8 +7,8 @@ import { Platform } from 'react-native';
  * - Dark: Deep Titanium (#09090B / #141417), tinta Platinum (#F5F5F7), aksen Warm Champagne (#C8A97E).
  */
 
-export const DISPLAY_SERIF_FONT = Platform.OS === 'ios' ? 'System' : 'sans-serif';
-export const MONO_FONT = Platform.OS === 'ios' ? 'Menlo' : 'monospace';
+export const DISPLAY_SERIF_FONT = Platform.OS === 'ios' ? undefined : 'sans-serif';
+export const MONO_FONT = Platform.OS === 'ios' ? undefined : 'monospace';
 
 export interface AppThemeTokens {
   isDark: boolean;

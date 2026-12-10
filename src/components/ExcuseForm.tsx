@@ -28,7 +28,7 @@ export interface ExcuseFormProps {
   disableBlur?: boolean;
 }
 
-const MONO_FONT = Platform.OS === 'ios' ? 'Menlo' : 'monospace';
+const MONO_FONT = Platform.OS === 'ios' ? undefined : 'monospace';
 
 /**
  * Form input keterlambatan mahasiswa:

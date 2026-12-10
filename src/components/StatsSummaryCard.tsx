@@ -12,7 +12,7 @@ export interface StatsSummaryCardProps {
   disableBlur?: boolean;
 }
 
-const MONO_FONT = Platform.OS === 'ios' ? 'Menlo' : 'monospace';
+const MONO_FONT = Platform.OS === 'ios' ? undefined : 'monospace';
 
 /**
  * Ringkasan statistik keterlambatan & akurasi AI dengan garis pemisah tipis.
