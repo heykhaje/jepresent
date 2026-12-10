@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "jePresent",
+    "slug": "jepresent",
+    "scheme": "jepresent",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.jepresent.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "jePresent memerlukan akses kamera untuk memindai QR/Barcode Kartu Tanda Mahasiswa (KTM) saat login."
+      }
+    },
+    "android": {
+      "package": "com.jepresent.app",
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#187E57",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Izinkan jePresent mengakses kamera untuk memindai Kartu Mahasiswa (KTM)."
+        }
+      ],
+      "expo-router"
+    ]
+  }
+}
