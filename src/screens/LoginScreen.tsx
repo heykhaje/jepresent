@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -173,15 +174,22 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           >
             {/* Header Brand */}
             <View style={styles.brandHeader}>
-              <View style={[styles.osPill, { backgroundColor: theme.color.accentSoft }]}>
-                <Ionicons
-                  name={caps.useLiquidGlass ? 'layers-outline' : 'phone-portrait-outline'}
-                  size={13}
-                  color={theme.color.accent}
+              <View style={styles.brandTopRow}>
+                <Image
+                  source={require('../../assets/icon.png')}
+                  style={styles.brandLogo}
+                  resizeMode="cover"
                 />
-                <Text style={[styles.osPillText, { color: theme.color.accent }]}>
-                  {caps.osLabel}
-                </Text>
+                <View style={[styles.osPill, { backgroundColor: theme.color.accentSoft }]}>
+                  <Ionicons
+                    name={caps.useLiquidGlass ? 'layers-outline' : 'phone-portrait-outline'}
+                    size={13}
+                    color={theme.color.accent}
+                  />
+                  <Text style={[styles.osPillText, { color: theme.color.accent }]}>
+                    {caps.osLabel}
+                  </Text>
+                </View>
               </View>
 
               <Text style={[styles.appTitle, { color: theme.color.ink }]}>jePresent</Text>
@@ -447,6 +455,17 @@ const styles = StyleSheet.create({
   },
   brandHeader: {
     marginBottom: 20,
+  },
+  brandTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  brandLogo: {
+    width: 52,
+    height: 52,
+    borderRadius: 14,
   },
   osPill: {
     alignSelf: 'flex-start',
